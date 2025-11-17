@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg,#ff99cc,#ff66aa,#ffccd5);
+        background-size: 300% 300%;
+        animation: bgmove 10s infinite alternate;
+    }
+
+    @keyframes bgmove {
+        0% {background-position: 0% 50%;}
+        100% {background-position: 100% 50%;}
+    }
+
+    .slide {
+        width: 100%;
+        height: 100vh;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        color: white;
+        animation: fade 0.8s ease;
+    }
+
+    @keyframes fade {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    .show { display: flex; }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 28px;
+        background: white;
+        color: #ff2e93;
+        border-radius: 30px;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+
+    .btn:hover {
+        transform: scale(1.08);
+        background: #ffe6f3;
+    }
+
+    .arrow {
+        margin-top: 25px;
+        font-size: 14px;
+        opacity: 0.8;
+        cursor: pointer;
+    }
+
+    .arrow::after {
+        content: " ➜";
+        animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+        from {opacity: 0.3;}
+        to {opacity: 1;}
+    }
+
+    .cake {
+        font-size: 90px;
+        animation: candle 1s infinite alternate;
+    }
+
+    @keyframes candle {
+        0% {text-shadow: 0 0 10px #fff4a3;}
+        100% {text-shadow: 0 0 25px #fffbd1;}
+    }
+
+    .inputBox, .textarea {
+        width: 80%;
+        max-width: 300px;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+</style>
+
+</head>
+<body>
+
+<audio id="bgm" autoplay loop>
+    <source src="https://files.catbox.moe/6fp9qd.mp3">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide show" id="slide1">
+    <h1 style="font-size:42px;">Are you Lovely? 🧐💗</h1>
+    <button class="btn" onclick="next(2)">YES</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <div class="cake">🎂</div>
+    <h1>HAPPY BIRTHDAY<br>BADBOY(-D-O) 💗</h1>
+    <p class="arrow" onclick="next(3)">I want to tell you something</p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+    <h2>Take care badboy 💗</h2>
+    <h2>Study hard badboy 💗</h2>
+    <h2>I miss you badboyy 💗</h2>
+
+    <p class="arrow" onclick="next(4)">Something for you</p>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+    <h2>Will you be GoldMine (Without Gold 😁)?</h2>
+    <button class="btn" onclick="next(5)">Yes</button>
+    <button class="btn" onclick="next(5)">Big Yes</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="slide5">
+    <h2>Do you have any message for me? 💗</h2>
+
+    <form id="messageForm">
+        <textarea name="message" class="textarea" placeholder="Write here..." required></textarea>
+        <input type="hidden" name="access_key" value="60c175c8-37a4-4a12-92e7-5532f5971425">
+        <button class="btn" type="submit">Send</button>
+    </form>
+
+    <p id="sentMsg" style="display:none; margin-top:20px; font-size:20px;">Message sent! 💗</p>
+</div>
+
+<script>
+    function next(num){
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('show'));
+        document.getElementById('slide' + num).classList.add('show');
+    }
+
+    // SEND DIRECT TO EMAIL (Web3Forms)
+    document.getElementById("messageForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        if(response.ok){
+            document.getElementById("sentMsg").style.display = "block";
+            this.reset();
+        }
+    });
+</script>
+
+</body>
+</html>
